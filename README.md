@@ -7,22 +7,6 @@ React + TypeScript student manager app built to satisfy the assignment requireme
 - Form validation for required fields, email, phone, and postal code
 - Detailed student view with edit and delete support
 
-## Setup
-
-1. Install dependencies
-
-```bash
-npm install
-```
-
-2. Run the development server
-
-```bash
-npm run dev
-```
-
-3. Open the local URL shown in the terminal.
-
 ## Project structure
 
 - `src/context/StudentContext.tsx` — global student state and persistence
