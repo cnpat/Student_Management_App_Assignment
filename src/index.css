@@ -1,0 +1,369 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #eff4ff;
+  color: #102a43;
+  --surface: #ffffff;
+  --surface-soft: #f8fbff;
+  --border: #dbeafe;
+  --text-muted: #475569;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --card-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 28%),
+    var(--surface);
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.95));
+  color: white;
+  padding: 2rem 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.header-tagline {
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  max-width: 720px;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.app-main > .page-card {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.page-card {
+  background: var(--surface);
+  border-radius: 1.5rem;
+  padding: 1.75rem;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.75rem;
+}
+
+.page-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: #0f172a;
+}
+
+.page-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.flex-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls-row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field-group label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.95rem 1rem;
+  background: #f8fbff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+  background: white;
+}
+
+.field-group input::placeholder {
+  color: #94a3b8;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.primary-button,
+.secondary-button,
+.action-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.2rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  font-weight: 600;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 12px 25px rgba(59, 130, 246, 0.22);
+}
+
+.secondary-button {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.student-table th,
+.student-table td {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-table thead th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+}
+
+.student-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.student-table tbody tr:hover {
+  background: #eef2ff;
+}
+
+.student-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+  font-size: 0.9rem;
+}
+
+.actions-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.action-button {
+  font-size: 0.85rem;
+  min-width: 3.5rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.view-button {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.edit-button {
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.delete-button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.filter-panel {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+  padding: 1.25rem;
+}
+
+.filter-panel .field-group {
+  margin-bottom: 0;
+}
+
+.filter-panel .search-group input {
+  padding-left: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 0.85rem;
+}
+
+.student-detail-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.student-detail-row dt {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.student-detail-row dd {
+  margin: 0 0 1rem;
+  color: #334155;
+  background: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+}
+
+.pager {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.pager button {
+  min-width: 3.5rem;
+}
+
+@media (max-width: 1024px) {
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .student-detail-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .controls-row,
+  .page-card .controls-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .app-main {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .student-table {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  .student-detail-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .controls-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

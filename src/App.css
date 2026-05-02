@@ -1,0 +1,20 @@
+.page-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: #0f172a;
+}
+
+.page-card p {
+  margin: 0;
+  color: #475569;
+}
+
+button {
+  border: none;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+}
